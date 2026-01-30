@@ -1,0 +1,12 @@
+setCookiesFromHeaders(headers: Headers): void {
+    const setCookieHeader = headers.get('set-cookie') || '';
+    const setCookieHeaders = setCookieHeader.split(', ').filter(c => c.trim());
+    for (const cookie of setCookieHeaders) {
+      const parts = cookie.split(";")[0].split("=");
+      if (parts.length >= 2) {
+        const name = parts[0].trim();
+        const value = parts.slice(1).join("=").trim();
+        this.cookies.set(name, value);
+      }
+    }
+  }

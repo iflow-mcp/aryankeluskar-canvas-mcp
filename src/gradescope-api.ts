@@ -71,7 +71,8 @@ class CookieManager {
    * Parse and store cookies from Set-Cookie header
    */
   setCookiesFromHeaders(headers: Headers): void {
-    const setCookieHeaders = headers.getSetCookie?.() || [];
+    const setCookieHeader = headers.get('set-cookie') || '';
+    const setCookieHeaders = setCookieHeader.split(', ').filter(c => c.trim());
     for (const cookie of setCookieHeaders) {
       const parts = cookie.split(";")[0].split("=");
       if (parts.length >= 2) {
